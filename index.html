@@ -14,7 +14,7 @@
 :root{color-scheme:dark;--bg:#070b1e;--panel:rgb(16 24 64/.55);--panel2:#111a3f;--line:rgb(120 140 255/.16);--ink:#eef2ff;--soft:#9aa5ce;--body:#c3cbec;
 --blue:#4a74ff;--deep:#1b2d8f;--cyan:#3fd6ff;--lime:#c8ff4d;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+html{scroll-padding-top:84px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 a,button{touch-action:manipulation}
@@ -647,9 +647,11 @@ if(window.gsap){
   gsap.utils.toArray(rv.join(',')).forEach(el=>{
    const sib=[...el.parentNode.children].filter(c=>c.matches(rv.join(','))),i=sib.indexOf(el);
    gsap.fromTo(el,{autoAlpha:0,y:40,x:el.matches('.ev')?-36:0},{autoAlpha:1,y:0,x:0,duration:el.matches('.ev')?1:.8,delay:el.matches('.ev')?(el.offsetTop===sib[0].offsetTop?i*.28:0):Math.min(i,3)*.08,ease:el.matches('.ev')?'power2.out':'power3.out',
-    scrollTrigger:{trigger:el,start:'top 92%',end:'bottom 8%',toggleActions:'play reverse play reverse'}});
+    scrollTrigger:{trigger:el,start:'top 92%',end:()=>el.offsetHeight>innerHeight*.6?'bottom top':'bottom 8%',toggleActions:'play reverse play reverse'}});
   });
   addEventListener('load',()=>ScrollTrigger.refresh());
+  // zoom/resize reflows the page after ScrollTrigger measured it: re-measure whenever the page height settles on a new value
+  let rt,lh=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{const h=document.documentElement.scrollHeight;if(h!==lh){lh=h;ScrollTrigger.refresh()}},150)}).observe(document.body);
   gsap.fromTo('.trail',{scaleY:0},{scaleY:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 75%',end:'bottom 60%',scrub:.6}});
  });
  // reading progress under the nav, for everyone (it is information, not decoration)
@@ -666,6 +668,9 @@ if(window.gsap){
   try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNode(document.getElementById('addr'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
   cp.textContent='Copied';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy';cp.classList.remove('ok')},1800)});
 })();
+
+// smooth anchor jumps done in JS: CSS scroll-behavior:smooth makes ScrollTrigger mis-measure after a zoom or resize
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))}));
 </script>
 </body>
 </html>
