@@ -80,7 +80,7 @@ nav .go{flex:none;text-decoration:none;font-weight:600;padding:10px 18px;border-
 .mailcard .addr{font-weight:600;font-size:16px;color:var(--ink);user-select:all;white-space:nowrap}
 .mailcard .copy{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;font-family:inherit;cursor:pointer;transition:transform .16s var(--ease),background-color .16s ease}
 .mailcard .copy.ok{background:var(--lime)}
-.mailcard .open{grid-column:1/-1;font-size:14px;color:#c9d2ff;text-decoration:underline;text-underline-offset:3px}
+.mailcard .open{grid-column:1/-1;font-size:14px;color:#e3e8ff;text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mailcard:not([hidden]){animation:none}}
 .btn:active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);border-color:var(--blue)}}
@@ -146,9 +146,9 @@ nav .go{flex:none;text-decoration:none;font-weight:600;padding:10px 18px;border-
 .step .org{font-weight:500;color:var(--body)}
 .edu{padding:clamp(24px,3vw,44px);border-radius:28px;border:1px solid rgb(255 255 255/.1);background:radial-gradient(90% 100% at 100% 100%,#2346ff 0%,#1b2d8f 34%,#0e1645 70%,rgb(14 22 69/.5) 100%)}
 .edu h2{font-size:clamp(40px,5.2vw,72px);letter-spacing:-.05em;line-height:.95}
-.edu h3{color:#c9d2ff;font-weight:600}
+.exp .edu h3{color:#e3e8ff;font-weight:600}
 .edu li{background:rgb(255 255 255/.07);border-color:rgb(255 255 255/.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.edu li small{color:#c9d2ff}
+.exp .edu li small{color:#e3e8ff}
 .step p{margin:.5em 0 0;font-size:16px;color:var(--soft)}
 .edu h3{font-size:15px;color:var(--soft);font-weight:500;letter-spacing:0;margin:36px 0 12px}
 .edu ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
@@ -164,11 +164,11 @@ nav .go{flex:none;text-decoration:none;font-weight:600;padding:10px 18px;border-
 .intro{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(24px,3vw,44px);border-radius:28px;border:1px solid rgb(255 255 255/.1);background:radial-gradient(90% 110% at 0% 100%,#2346ff 0%,#1b2d8f 30%,#0e1645 62%,rgb(14 22 69/.4) 100%)}
 .intro h2{font-size:clamp(48px,7.5vw,104px);letter-spacing:-.055em;line-height:.9}
 .about .intro .big{font-size:clamp(20px,2vw,26px);line-height:1.32;margin:0;letter-spacing:-.015em}
-.about .intro p:not(.big){font-size:17px;color:#c9d2ff;margin:0;padding-top:18px;border-top:1px solid rgb(255 255 255/.18)}
+.about .wrap>.intro>p:not(.big){font-size:17px;color:#e3e8ff;margin:0;padding-top:18px;border-top:1px solid rgb(255 255 255/.18)}
 .skills{display:grid;align-content:space-between;gap:14px;padding:clamp(18px,2.4vw,28px);border-radius:28px;border:1px solid rgb(255 255 255/.1);background:radial-gradient(90% 100% at 100% 100%,#2346ff 0%,#1b2d8f 34%,#0e1645 70%,rgb(14 22 69/.5) 100%)}
 .sk{padding:18px 20px 20px;border-radius:18px;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.sk h3{color:#c9d2ff;font-weight:600;margin-bottom:12px}
-.sk .chips li{border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.06)}
+.sk h3{color:#e3e8ff;font-weight:600;margin-bottom:12px}
+.sk .chips li{color:#f3f5ff;border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.06)}
 /* away from work: a record you spin; pick a track and its photos open on the right */
 .away{--p:clamp(24px,4vw,56px);grid-column:1/-1;margin-top:clamp(24px,4vw,56px);border-radius:28px;padding:var(--p);overflow:hidden;border:1px solid rgb(255 255 255/.1);
  background:radial-gradient(90% 120% at 90% 100%,#2346ff 0%,#1b2d8f 32%,#0e1645 65%,rgb(14 22 69/.4) 100%)}
@@ -188,7 +188,7 @@ nav .go{flex:none;text-decoration:none;font-weight:600;padding:10px 18px;border-
 .obj:focus-visible{outline-offset:4px;border-radius:8px}
 @media(hover:hover) and (pointer:fine){.obj:hover .tip{opacity:1;translate:-50% 0}}
 .side{grid-area:side;display:flex;flex-direction:column;padding-top:clamp(20px,3vw,36px)}
-.hint{margin:auto 0;font-size:clamp(22px,2.4vw,32px);line-height:1.25;letter-spacing:-.02em;color:#c9d2ff;max-width:18ch}
+.hint{margin:auto 0;font-size:clamp(22px,2.4vw,32px);line-height:1.25;letter-spacing:-.02em;color:#e3e8ff;max-width:18ch}
 .pane[hidden],.hint[hidden]{display:none}
 .pane h3{font-size:clamp(28px,3vw,44px);letter-spacing:-.04em}
 .pane h3{margin-bottom:20px}
@@ -225,14 +225,14 @@ nav .go{flex:none;text-decoration:none;font-weight:600;padding:10px 18px;border-
 .contact{overflow:hidden;padding-top:clamp(96px,14vw,200px);background:linear-gradient(var(--bg),transparent 30%),radial-gradient(90% 110% at 80% 100%,#2346ff 0%,#1b2d8f 30%,#0e1645 62%,var(--bg) 92%)}
 .contact h2{font-size:clamp(48px,9vw,124px);letter-spacing:-.055em;line-height:.9}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:end}
-.contact p{font-size:19px;margin-top:24px;color:var(--body)}
+.contact p{font-size:19px;margin-top:24px;color:#e3e8ff}
 .links2{display:grid;gap:10px;list-style:none;margin:0;padding:0}
 .links2 a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:64px;padding:0 22px;border-radius:16px;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.12);text-decoration:none;font-weight:600;transition:background-color .2s ease,border-color .2s ease}
-.links2 small{font-weight:400;color:#c9d2ff;font-size:14px;overflow-wrap:anywhere;text-align:right}
+.links2 small{font-weight:400;color:#e3e8ff;font-size:14px;overflow-wrap:anywhere;text-align:right}
 @media(hover:hover) and (pointer:fine){.links2 a:hover{background:rgb(255 255 255/.11);border-color:rgb(255 255 255/.3)}}
 .contact{padding-bottom:0}
 .contact footer.wrap{display:flex;align-items:center}
-footer{margin-top:clamp(64px,9vw,120px);padding:22px 0 30px;font-size:14px;color:#c9d2ff;border-top:1px solid rgb(255 255 255/.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer{margin-top:clamp(64px,9vw,120px);padding:22px 0 30px;font-size:14px;color:#e3e8ff;border-top:1px solid rgb(255 255 255/.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 @media(max-width:900px){.feature,.case .top,.exp .wrap,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav,.btn{transition:none}}
@@ -421,11 +421,7 @@ footer{margin-top:clamp(64px,9vw,120px);padding:22px 0 30px;font-size:14px;color
    <div class="sk"><h3>How I work</h3><ul class="chips"><li>AI &amp; emerging tech</li><li>Problem-solving</li></ul></div>
   </div>
   <div class="away" id="away">
-   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-    </defs>
-   </svg>
-   <div class="deck">
+      <div class="deck">
     <h2>Away from <em>work.</em></h2>
     <div class="turn" id="turn">
      <div class="disc"></div>
@@ -447,16 +443,16 @@ footer{margin-top:clamp(64px,9vw,120px);padding:22px 0 30px;font-size:14px;color
      <figure class="shot on" data-set="music"><video src="vid/imma-burst.mp4" poster="vid/imma-burst.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: the crowd and lights at IMMA, Dublin"></video></figure>
      <figure class="shot" data-set="music"><video src="vid/men-i-trust.mp4" poster="vid/men-i-trust.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: Men I Trust on stage under blue lights"></video></figure>
      <figure class="shot" data-set="music"><video src="vid/tent-lights.mp4" poster="vid/tent-lights.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: stage lights and raised hands in a festival tent"></video></figure>
-     <figure class="shot" data-set="fashion"><img src="img/tunnel.jpg" alt="Liam in a knitted vest and wide jeans in a graffiti tunnel" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img src="img/dresden.jpg" alt="Liam in a brown jumper and wide jeans in front of the Frauenkirche, Dresden" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img src="img/amsterdam.jpg" alt="Liam walking down a street in Amsterdam in a navy jumper and wide black trousers" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img src="img/malta-sunset.jpg" alt="Sunset over the bay from a rooftop in Malta" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img src="img/berlin.jpg" alt="Liam in front of the Brandenburg Gate in Berlin" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img src="img/sorapis.jpg" alt="The turquoise Lago di Sorapis below a rock spire in the Dolomites" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img src="img/seceda.jpg" alt="Snow-dusted peaks at Seceda in the Dolomites" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img src="img/venice.jpg" alt="A quiet canal with moored boats in Venice" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img src="img/budapest.jpg" alt="The Hungarian Parliament lit up at night" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img src="img/prague.jpg" alt="The Lennon Wall in Prague" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1800" height="1200" src="img/tunnel.jpg" alt="Liam in a knitted vest and wide jeans in a graffiti tunnel" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/dresden.jpg" alt="Liam in a brown jumper and wide jeans in front of the Frauenkirche, Dresden" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/amsterdam.jpg" alt="Liam walking down a street in Amsterdam in a navy jumper and wide black trousers" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1170" height="1560" src="img/malta-sunset.jpg" alt="Sunset over the bay from a rooftop in Malta" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/berlin.jpg" alt="Liam in front of the Brandenburg Gate in Berlin" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1012" height="1800" src="img/sorapis.jpg" alt="The turquoise Lago di Sorapis below a rock spire in the Dolomites" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/seceda.jpg" alt="Snow-dusted peaks at Seceda in the Dolomites" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/venice.jpg" alt="A quiet canal with moored boats in Venice" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/budapest.jpg" alt="The Hungarian Parliament lit up at night" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/prague.jpg" alt="The Lennon Wall in Prague" loading="lazy"></figure>
      <button class="nav prev" aria-label="Previous photo">←</button>
      <button class="nav next" aria-label="Next photo">→</button>
      <span class="count" aria-live="polite"></span>
@@ -646,7 +642,7 @@ if(window.gsap){
   const rv=['.fig','.head','.card','.ev','.step','.edu','.side','.about .wrap > div','.contact div.wrap > *'];
   gsap.utils.toArray(rv.join(',')).forEach(el=>{
    const sib=[...el.parentNode.children].filter(c=>c.matches(rv.join(','))),i=sib.indexOf(el);
-   gsap.fromTo(el,{autoAlpha:0,y:40,x:el.matches('.ev')?-36:0},{autoAlpha:1,y:0,x:0,duration:el.matches('.ev')?1:.8,delay:el.matches('.ev')?(el.offsetTop===sib[0].offsetTop?i*.28:0):Math.min(i,3)*.08,ease:el.matches('.ev')?'power2.out':'power3.out',
+   gsap.fromTo(el,{opacity:0,y:40,x:el.matches('.ev')?-36:0},{opacity:1,y:0,x:0,duration:el.matches('.ev')?1:.8,delay:el.matches('.ev')?(el.offsetTop===sib[0].offsetTop?i*.28:0):Math.min(i,3)*.08,ease:el.matches('.ev')?'power2.out':'power3.out',
     scrollTrigger:{trigger:el,start:'top 92%',end:()=>el.offsetHeight>innerHeight*.6?'bottom top':'bottom 8%',toggleActions:'play reverse play reverse'}});
   });
   addEventListener('load',()=>ScrollTrigger.refresh());
