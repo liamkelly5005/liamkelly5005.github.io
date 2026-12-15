@@ -55,7 +55,7 @@ p{margin:0 0 1.1em;max-width:62ch}
 .agrid .fig span{font-size:clamp(20px,1.9vw,26px)}
 .agrid .fig small{font-size:16px;margin-top:4px}
 @media(max-width:900px){.agrid{grid-template-columns:minmax(0,1fr)}.agrid .aphoto{grid-row:auto;height:auto;aspect-ratio:4/5;min-height:0;max-width:340px}.agrid .askills,.agrid .wins{grid-template-columns:minmax(0,1fr)}}
-.pw{--sh:min(680px,76svh);height:calc(var(--sh) + (var(--n) - 1) * 70svh)}
+.pw{--sh:min(680px,76svh);--ph:var(--sh);height:calc(var(--sh) + (var(--n) - 1) * 70svh)}
 .pin{position:sticky;top:calc((100svh - var(--sh)) / 2);height:var(--sh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,88px)}
 .tbox{position:relative;background:rgb(255 255 255/.34);border-radius:28px}
 .tp{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,3.4vw,56px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s ease,transform .6s var(--ease),visibility 0s .45s;overflow:auto}
@@ -72,14 +72,13 @@ p{margin:0 0 1.1em;max-width:62ch}
 .tp p{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--ink)}
 .tp .dots{margin:clamp(14px,1.8vw,24px) 0 0}.tp li{font-size:clamp(17px,1.35vw,20px);line-height:1.4;margin-bottom:8px}
 .tp.big h3{font-size:clamp(40px,4.2vw,64px)}.tp.big p{font-size:clamp(20px,1.9vw,27px);line-height:1.45}
-.pframe.shot{display:flex;align-items:center;padding:0}.pstage:has(.pframe.shot.on){background:none;overflow:visible}.pframe.shot img{height:auto;max-height:100%;aspect-ratio:1280/723;object-fit:contain;border-radius:16px;box-shadow:0 10px 30px rgb(30 50 90/.18)}
-.pstage{position:relative;height:var(--sh);border-radius:28px;overflow:hidden;background:rgb(255 255 255/.34)}
+.pstage{position:relative;height:var(--sh)}
 .pframe{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.025);transition:opacity .5s ease,transform .8s var(--ease)}
 .pframe.on{opacity:1;transform:none}
-.pframe img{display:block;width:100%;height:100%;object-fit:cover}
-.pframe.two{display:grid;grid-template-rows:1fr 1fr;gap:10px}
-.pframe.two img{min-height:0}
-@media(max-width:900px){.pw{--sh:calc(100svh - 104px)}.pin{top:84px;grid-template-columns:minmax(0,1fr);grid-template-rows:38% minmax(0,1fr);gap:12px}.pstage{order:-1;height:auto}.tp{padding:18px;gap:12px}.tp h3,.tp.big h3{font-size:22px;letter-spacing:-.03em}.tp.big p,.tp p{font-size:15px;line-height:1.42}.tp .note{display:none}.tp .ptitle{font-size:19px;margin:0 0 8px}.tp .meta{margin:8px 0 10px;font-size:14px}.tp .dots{margin-top:8px}.tp li{font-size:14px;margin-bottom:4px}.tp p,.tp li{font-size:14.5px;line-height:1.4}.tp .dots{margin-top:6px}.tp li{margin-bottom:2px}.tp .meta,.tp .role{font-size:14px;margin-top:6px}}
+.pframe{display:flex;align-items:center;justify-content:center}.pframe img{display:block;width:auto;height:auto;max-width:100%;max-height:var(--ph,var(--sh));border-radius:18px;box-shadow:0 10px 30px rgb(30 50 90/.16)}
+.pframe.two{flex-direction:column;gap:12px}.pframe.two img{max-height:calc(var(--ph,var(--sh)) / 2 - 6px);min-height:0}
+.tp{overflow:hidden;padding:clamp(24px,min(3.4vw,4.4svh),56px)}.tp .ptitle{font-size:clamp(20px,min(2.4vw,3.8svh),36px);margin-bottom:clamp(12px,2.4svh,34px)}.tp h3{font-size:clamp(26px,min(3.5vw,5.4svh),50px)}.tp.big h3{font-size:clamp(30px,min(4.2vw,6.6svh),58px)}.tp .meta{font-size:clamp(15px,min(1.4vw,2.2svh),20px);margin:clamp(10px,1.8svh,22px) 0 clamp(10px,2.2svh,28px)}.tp p{font-size:clamp(15px,min(1.5vw,2.4svh),21px)}.tp.big p{font-size:clamp(16px,min(1.9vw,3svh),24px)}.tp li{font-size:clamp(14px,min(1.35vw,2.2svh),18px);margin-bottom:.8svh}.tp .dots{margin-top:clamp(8px,1.8svh,24px)}@media(max-height:820px){.tp .note{display:none}}@media(max-width:900px) and (max-height:700px){.tp .dots,.tp .ptitle{display:none}.tp h3,.tp.big h3{font-size:19px}.tp p,.tp.big p{font-size:13.5px}}
+@media(max-width:900px){.pw{--sh:calc(100svh - 104px);--ph:calc((100svh - 104px) * .38 - 6px)}.pin{top:84px;grid-template-columns:minmax(0,1fr);grid-template-rows:38% minmax(0,1fr);gap:12px}.pstage{order:-1;height:auto}.tp{padding:18px;gap:12px}.tp h3,.tp.big h3{font-size:22px;letter-spacing:-.03em}.tp.big p,.tp p{font-size:15px;line-height:1.42}.tp .note{display:none}.tp .ptitle{font-size:19px;margin:0 0 8px}.tp .meta{margin:8px 0 10px;font-size:14px}.tp .dots{margin-top:8px}.tp li{font-size:14px;margin-bottom:4px}.tp p,.tp li{font-size:14.5px;line-height:1.4}.tp .dots{margin-top:6px}.tp li{margin-bottom:2px}.tp .meta,.tp .role{font-size:14px;margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.tp,.tp.on,.pframe{transition:opacity .2s ease;transform:none}}
 .awayband{padding-block:clamp(48px,6vw,96px)}.awayband .away{margin-top:0}.away{--bg:#e6f0fd}
 .zone{position:relative;isolation:isolate;--soft:#363e4d}.zone:before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.18;mix-blend-mode:multiply;pointer-events:none}.z-blue{background:linear-gradient(in oklab 180deg,#a6c6f3 0,#b8d3f6 45%,#cfe0f8 100%)}.z-mix{background:linear-gradient(in oklab 168deg,#cfe0f8 0,#d9e4f6 22%,#ecdfd8 55%,#f8d6b8 100%)}.z-sun{background:linear-gradient(in oklab 180deg,#f8d6b8 0,#f7c99d 45%,#f4b883 100%)}.end{background:#e5ae7a}.z-blue .away{--bg:#e6f0fd}
@@ -351,12 +350,12 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
     <article class="tp big"><h2 class="ptitle">In the room</h2><h3>On the floor at the College Creator Cup.</h3><div class="meta">Fearless Media</div><p>Twenty-five student creators competed in a live challenge. I was there from stage setup to the final five, and helped pick the winner.</p></article>
     </div>
     <div class="pstage">
-   <figure class="pframe shot on"><img src="img/callab.jpg" width="1280" height="723" alt="CALLAB dashboard showing active applications, today's tasks and the application pipeline"></figure>
+   <figure class="pframe on"><img src="img/callab.jpg" width="1280" height="723" alt="CALLAB dashboard showing active applications, today's tasks and the application pipeline"></figure>
    <figure class="pframe two"><img src="img/optimizedin.jpg" width="1280" height="800" alt="The OptimizedIn landing page: LinkedIn profiles and CVs for students" loading="lazy"><img src="img/whopathon.jpg" width="960" height="720" alt="The OptimizedIn team pitching in front of their pricing page at the DCU Whopathon" loading="lazy"></figure>
    <figure class="pframe two"><img src="img/coill-team.jpg" width="1280" height="943" alt="Liam's team of five in front of a whiteboard planning the Coill case" loading="lazy"><img src="img/coill-award.jpg" width="800" height="600" alt="The finalists holding their certificates at the Deloitte x ISCG case competition" loading="lazy"></figure>
-   <figure class="pframe"><img src="img/rebase.jpg" width="480" height="853" alt="Liam at Baseline for Rebase" loading="lazy"></figure>
+   <figure class="pframe"><img src="img/rebase.jpg" width="960" height="1706" alt="Liam at Baseline for Rebase" loading="lazy"></figure>
    <figure class="pframe"><img src="img/rebase-retreat.jpg" width="1280" height="960" alt="The group at the Rebase retreat in Cavan" loading="lazy"></figure>
-   <figure class="pframe"><img src="img/frontline.jpg" width="480" height="853" alt="Liam beside the Frontline Investor Summit sign" loading="lazy"></figure>
+   <figure class="pframe"><img src="img/frontline.jpg" width="960" height="1706" alt="Liam beside the Frontline Investor Summit sign" loading="lazy"></figure>
    <figure class="pframe"><img src="img/creator-cup.jpg" width="800" height="1066" alt="Liam in the Fearless Media studio" loading="lazy"></figure>
     </div>
    </div>
