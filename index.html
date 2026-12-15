@@ -17,9 +17,9 @@
 <style>
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/playfair-display-500.woff2) format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/hanken-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
-:root{color-scheme:light;--bg:#cfe2fa;--ink:#0d0f14;--soft:#4f5766;--body:#2b313c;--blue:#bcd9fb;--blue2:#a3caf7;--pale:#eaf3fe;--ease:cubic-bezier(.23,1,.32,1)}
+:root{color-scheme:light;--bg:#eaf2fc;--ink:#0d0f14;--soft:#4f5766;--body:#2b313c;--blue:#bcd9fb;--blue2:#a3caf7;--pale:#eaf3fe;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px;background:#cfe2fa;background:linear-gradient(in oklab 180deg,#8db7ee 0%,#98bff0 6%,#aecbf3 16%,#c2d9f7 30%,#cfe2fa 44%,#d6e5f9 54%,#e6e6f2 66%,#f5e3d6 80%,#fbd9bc 92%,#fcd3b0 100%)}
+html{scroll-padding-top:84px;background:#eaf2fc;background:linear-gradient(in oklab 180deg,#82afec 0,#92b9ee 10svh,#a9c8f3 24svh,#bfd6f6 36svh,#d3e3f8 48svh,#ecdfd7 60svh,#f6d3b4 74svh,#f8c492 88svh,#f7b678 100svh,#f9d3b0 125svh,#fbe6d3 145svh,#eef3fc 175svh,#eaf2fc 100%)}
 body{margin:0;position:relative;background:transparent;color:var(--ink);font:400 18px/1.7 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 a,button{touch-action:manipulation}
@@ -41,7 +41,7 @@ main{position:relative}
 body:before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.22;mix-blend-mode:multiply;pointer-events:none}
 
 nav{position:fixed;inset:0 0 auto;z-index:10;padding-inline:max(5vw,16px);transition:transform .3s var(--ease),background-color .3s ease}
-nav.solid{background:#e9f1fc}
+nav.solid{background:#eaf2fc}
 nav.hide:not(:focus-within){transform:translateY(-100%)}
 nav .wrap{display:flex;align-items:center;gap:6px;min-height:76px}
 .mark{margin-right:auto;font-weight:600;font-size:19px;text-decoration:none;padding:8px 0;display:inline-block;letter-spacing:-.02em}
