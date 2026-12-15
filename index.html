@@ -234,7 +234,7 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
 .shot{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .9s cubic-bezier(.77,0,.175,1),visibility 0s .9s}
 .shot.on{opacity:1;visibility:visible;transition:opacity .9s cubic-bezier(.77,0,.175,1),visibility 0s}
 .shot img,.shot video{width:100%;height:100%;object-fit:contain;border-radius:14px;background:none}
-.shot.fail:after{content:"This one did not load.";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center}
+.shot.wait:after{content:"Loading…";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);pointer-events:none}.shot.fail:after{content:"This one did not load.";position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center}
 .nav{position:absolute;top:50%;z-index:3;translate:0 -50%;font:inherit;font-size:20px;color:#fff;width:52px;height:52px;border-radius:50%;border:1px solid rgb(255 255 255/.25);background:rgb(5 8 23/.45);backdrop-filter:blur(8px);cursor:pointer;transition:background-color .2s ease,transform .14s cubic-bezier(.23,1,.32,1)}
 .nav.prev{left:16px}.nav.next{right:16px}
 .nav:active{transform:scale(.94)}
@@ -455,12 +455,15 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passiv
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 // away from work: a record you can spin; each track opens its photos on the right
 const cine=document.getElementById('cine'),shots=[...cine.querySelectorAll('.shot')];
+const ready=m=>!m||(m.tagName==='IMG'?m.complete&&m.naturalWidth>0:m.readyState>=2);const done=e=>{const f=e.target.closest&&e.target.closest('.shot');if(f)f.classList.remove('wait')};cine.addEventListener('load',done,true);cine.addEventListener('loadeddata',done,true);
+const warm=()=>{cine.querySelectorAll('.shot img').forEach(i=>{i.loading='eager'});cine.querySelectorAll('.shot video').forEach(v=>{v.preload='auto'});warm.done=1};
+if('IntersectionObserver' in window){new IntersectionObserver((en,o)=>{if(en.some(x=>x.isIntersecting)){warm();o.disconnect()}},{rootMargin:'1800px 0px'}).observe(cine)}else warm();
 cine.addEventListener('error',e=>{const f=e.target.closest&&e.target.closest('.shot');if(f)f.classList.add('fail')},true);
 const thumbs=cine.querySelector('.thumbs'),count=cine.querySelector('.count');
 let set=[],at=0;const stage=cine.querySelector('.stage');
 const show=i=>{at=(i+set.length)%set.length;const cur=set[at].querySelector('img');if(cur)cur.loading='eager';
  shots.forEach(f=>{const v=f.querySelector('video');if(v&&f!==set[at])v.pause()});
- const pv=set[at].querySelector('video');if(pv&&!calm.matches)pv.play().catch(()=>{});shots.forEach(s=>s.classList.remove('on'));set[at].classList.add('on');count.textContent=`${at+1} / ${set.length}`;[...thumbs.children].forEach((b,j)=>b.setAttribute('aria-current',j===at))};
+ const pv=set[at].querySelector('video');if(pv&&!calm.matches)pv.play().catch(()=>{});shots.forEach(s=>s.classList.remove('on'));const cm=set[at].querySelector('img,video');set[at].classList.toggle('wait',!ready(cm));if(cm&&cm.tagName==='VIDEO'&&cm.preload!=='auto')cm.preload='auto';set[at].classList.add('on');count.textContent=`${at+1} / ${set.length}`;[...thumbs.children].forEach((b,j)=>b.setAttribute('aria-current',j===at))};
 cine.querySelector('.prev').addEventListener('click',()=>show(at-1));
 cine.querySelector('.next').addEventListener('click',()=>show(at+1));
 cine.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
