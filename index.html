@@ -35,6 +35,7 @@ p{margin:0 0 1.1em;max-width:62ch}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
 [id]{scroll-margin-top:84px}
 .wrap{max-width:1240px;margin:0 auto}
+.talk{position:relative}.tmenu{position:absolute;top:calc(100% + 10px);right:0;margin:0;padding:8px;list-style:none;min-width:210px;background:#fff;border-radius:16px;box-shadow:0 24px 48px -16px rgb(13 15 20/.35);transform-origin:90% 0;animation:tin .22s var(--ease)}.tmenu[hidden]{display:none}.tmenu li[hidden]{display:none}.tmenu a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;transition:background-color .15s ease}.tmenu a:hover,.tmenu a:focus-visible{background:var(--pale)}.tmenu svg{width:24px;height:24px;fill:#2f5fe0;flex:none}@keyframes tin{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.tmenu{animation:none}}
 .zone{position:relative;isolation:isolate}.zone:before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.18;mix-blend-mode:multiply;pointer-events:none}.z-blue{background:linear-gradient(in oklab 180deg,#a6c6f3 0,#b8d3f6 45%,#cfe0f8 100%)}.z-mix{background:linear-gradient(in oklab 168deg,#cfe0f8 0,#d9e4f6 22%,#ecdfd8 55%,#f8d6b8 100%)}.z-sun{background:linear-gradient(in oklab 180deg,#f8d6b8 0,#f7c99d 45%,#f4b883 100%)}.end{background:#e5ae7a}.z-blue .away{--bg:#e6f0fd}
 .band{padding-block:clamp(72px,9vw,150px);padding-inline:max(5vw,16px);position:relative}
 .skip{position:absolute;left:16px;top:-80px;z-index:40;background:var(--blue);color:var(--ink);padding:12px 18px;font-weight:600;border-radius:8px}
@@ -51,7 +52,7 @@ nav .wrap{display:flex;align-items:center;gap:6px;min-height:76px}
 @media(hover:hover) and (pointer:fine){.mark:hover{background:#2b313c}}
 nav .links{display:flex;gap:0;overflow-x:auto}
 nav .links a{flex:none;text-decoration:none;font-weight:500;font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:8px;transition:background-color .15s ease}
-nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:10px;background:#2f5fe0;color:#fff;white-space:nowrap}
+nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:10px;background:#2f5fe0;color:#fff;white-space:nowrap}
 @media(hover:hover) and (pointer:fine){nav .links a:hover{background:var(--pale)}nav .go:hover{background:#2552c4}}
 @media(max-width:640px){nav .links{display:none}}
 
@@ -218,7 +219,12 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
  <div class="wrap">
   <a class="mark" href="#top" aria-label="Liam Kelly, back to the top"><span aria-hidden="true">LK</span></a>
   <div class="links"><a href="#built">Work</a><a href="#experience">Experience</a><a href="#about">About</a></div>
-  <a class="go" href="#top" id="navmail">Let's talk</a>
+  <div class="talk"><button type="button" class="go" id="navmail" aria-expanded="false" aria-controls="talkmenu">Let's talk</button>
+   <ul class="tmenu" id="talkmenu" hidden>
+    <li><a href="https://www.linkedin.com/in/liam-kelly-706786363" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.07 3.79-2.07 4.05 0 4.8 2.66 4.8 6.12V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.69V21h-4V9.75Z"/></svg><span>LinkedIn</span></a></li>
+    <li><a href="mailto:liamkelly5005@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Zm2.2.9 6.8 5.2 6.8-5.2-.5-.4H5.7l-.5.4ZM19 8.2l-7 5.3-7-5.3V18h14V8.2Z"/></svg><span>Gmail</span></a></li>
+    <li hidden id="igitem"><a href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 2A2.5 2.5 0 0 0 5 7.5v9A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 16.5 5h-9ZM12 7.8a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4Zm0 2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4Zm4.7-3.3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg><span>Instagram</span></a></li>
+   </ul></div>
  </div>
 </nav>
 
@@ -584,7 +590,7 @@ if(window.gsap){
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)',()=>{const b=document.getElementById('mailbtn');if(!b)return;const mx=gsap.quickTo(b,'x',{duration:.5,ease:'power3.out'}),my=gsap.quickTo(b,'y',{duration:.5,ease:'power3.out'}),R=170,P=.22;
 const mv=e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);if(Math.hypot(dx,dy)<R+r.width/2){mx(Math.max(-14,Math.min(14,dx*P)));my(Math.max(-10,Math.min(10,dy*P)))}else{mx(0);my(0)}};
 addEventListener('pointermove',mv);document.documentElement.addEventListener('pointerleave',()=>{mx(0);my(0)});return()=>removeEventListener('pointermove',mv)});
-document.getElementById('navmail').addEventListener('click',()=>setTimeout(()=>{const m=document.getElementById('mailbtn');if(m.getAttribute('aria-expanded')!=='true')m.click()},450));
+(()=>{const b=document.getElementById('navmail'),m=document.getElementById('talkmenu');const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden)});document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});m.addEventListener('click',()=>setTimeout(()=>set(false),150));addEventListener('scroll',()=>{if(!m.hidden)set(false)},{passive:true})})();
 // smooth anchor jumps done in JS: CSS scroll-behavior:smooth makes layout stay stable
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))}));
 </script>
