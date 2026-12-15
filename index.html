@@ -130,12 +130,14 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 .edu li{font-weight:600;font-size:19px;line-height:1.4}
 .edu li small{display:block;font-weight:400;color:var(--soft);font-size:16px;margin-top:4px}
 
-.about .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(48px,7vw,112px);align-items:start}
-.about .big{font-size:clamp(26px,3vw,38px);line-height:1.35;margin-top:32px;letter-spacing:-.02em;color:var(--ink);font-weight:500}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(56px,7vw,104px);align-items:start}
+.about .big{font-size:clamp(24px,2.8vw,36px);line-height:1.35;margin-top:32px;letter-spacing:-.02em;color:var(--ink);font-weight:500}
 .about .wrap>.intro>p:not(.big){color:var(--soft)}
 .about h3{font-size:16px;color:var(--soft);font-weight:500;letter-spacing:0;margin:0 0 14px}
-.me{width:clamp(140px,16vw,200px);height:auto;aspect-ratio:1;border-radius:24px;object-fit:cover;margin-bottom:clamp(24px,3vw,40px)}
-.skills{display:grid;gap:36px;padding-top:clamp(0px,4.5vw,64px)}
+.about .intro{display:grid;grid-template-columns:clamp(190px,24vw,320px) minmax(0,1fr);column-gap:clamp(24px,3.5vw,56px);align-content:start}
+.me{grid-row:1/span 3;width:100%;height:auto;aspect-ratio:4/5;border-radius:24px;object-fit:cover}
+.about .intro>:not(.me){grid-column:2}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
 .away{--bg:#d3e4fa;--ink:#0d0f14;--soft:#46506a;--body:#2b313c;color:var(--ink);--p:clamp(24px,4vw,56px);grid-column:1/-1;margin-top:clamp(24px,4vw,56px);border-radius:28px;padding:var(--p);overflow:hidden;background:var(--bg)}
 .deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;grid-template-areas:"turn head" "turn side";column-gap:clamp(20px,3vw,48px);min-height:clamp(560px,58vw,780px)}
 .deck>h2{grid-area:head;font-size:clamp(40px,6vw,84px);letter-spacing:-.05em;line-height:.92}
@@ -190,7 +192,9 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 .end .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .end a{text-underline-offset:4px}
 
-@media(max-width:900px){.feature,.case .top,.exp .wrap,.about .wrap,@media(prefers-reduced-motion:reduce){nav,.btn{transition:none}}
+@media(max-width:600px){.about .intro{grid-template-columns:minmax(0,1fr)}.me{grid-row:auto;max-width:260px;margin-bottom:28px}.about .intro>:not(.me){grid-column:1}}
+@media(max-width:900px){.feature,.case .top,.exp .wrap{grid-template-columns:minmax(0,1fr)}.about .skills{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){nav,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -225,7 +229,7 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 <section class="band about" id="about">
  <div class="wrap">
   <div class="intro">
-   <img class="me" src="img/headshot.jpg" width="800" height="800" alt="Liam Kelly, head and shoulders" loading="lazy">
+   <img class="me" src="img/headshot.jpg" width="800" height="1000" alt="Liam Kelly, head and shoulders" loading="lazy">
    <h2>About me</h2>
    <p class="big">I'm in my second year at DCU and aiming for another First. Outside class I take courses on LinkedIn Learning and HubSpot Academy, and I go to startup events to meet founders.</p>
    <p>I'm most interested in AI tools and how they change the way marketers and small teams work.</p>
