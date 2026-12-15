@@ -72,7 +72,7 @@ p{margin:0 0 1.1em;max-width:62ch}
 .tp p{font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--ink)}
 .tp .dots{margin:clamp(14px,1.8vw,24px) 0 0}.tp li{font-size:clamp(17px,1.35vw,20px);line-height:1.4;margin-bottom:8px}
 .tp.big h3{font-size:clamp(40px,4.2vw,64px)}.tp.big p{font-size:clamp(20px,1.9vw,27px);line-height:1.45}
-.pframe.shot img{object-fit:cover;object-position:18% 0;padding:0}
+.pframe.shot{display:flex;align-items:center;padding:clamp(14px,2vw,28px)}.pframe.shot img{height:auto;max-height:100%;aspect-ratio:1280/723;object-fit:contain;border-radius:16px;box-shadow:0 10px 30px rgb(30 50 90/.18)}
 .pstage{position:relative;height:var(--sh);border-radius:28px;overflow:hidden;background:rgb(255 255 255/.34)}
 .pframe{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.025);transition:opacity .5s ease,transform .8s var(--ease)}
 .pframe.on{opacity:1;transform:none}
