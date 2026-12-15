@@ -72,12 +72,12 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 .veil{display:none;position:absolute;left:0;right:0;top:0;height:140%;z-index:1;pointer-events:none;background:linear-gradient(0deg,#f4f8fd 0,#f4f8fd 72%,rgb(244 248 253/0) 100%)}
 .js-intro .veil{display:block}
 .hero .lead{z-index:2}
-.hero .btn{position:relative;min-height:76px;padding:0 56px;font-size:22px;box-shadow:0 18px 36px -14px rgb(13 15 20/.55)}
-.hero .btn.pulse:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgb(13 15 20/.5);animation:ring 1.7s ease-out 3}
+.hero .btn{position:relative;min-height:76px;padding:0 56px;font-size:22px;box-shadow:0 18px 36px -14px rgb(30 60 170/.6)}
+.hero .btn.pulse:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgb(47 95 224/.55);animation:ring 1.7s ease-out 3}
 @keyframes ring{to{box-shadow:0 0 0 26px rgb(13 15 20/0)}}
 .hero h1 .ch{display:inline-block}
 @media(prefers-reduced-motion:reduce){.hero .btn.pulse:after{animation:none}}
-.hero .btn{background:var(--ink);color:#fff}
+.hero .btn{background:#2f5fe0;color:#fff}
 .textlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:18px;text-underline-offset:5px;text-decoration-thickness:2px}
 .mail{position:relative;display:inline-block}
 .mail .btn{cursor:pointer}
@@ -90,7 +90,7 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 .mailcard .copy.ok{background:var(--ink);color:#fff}
 .mailcard .open{grid-column:1/-1;font-size:15px;color:var(--body);text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.mailcard:not([hidden]){animation:none}}
-@media(hover:hover) and (pointer:fine){.btn:hover,.mailcard .copy:hover{background:var(--blue2)}.hero .btn:hover{background:#2b313c}.mailcard .copy.ok:hover{background:var(--ink)}}
+@media(hover:hover) and (pointer:fine){.btn:hover,.mailcard .copy:hover{background:var(--blue2)}.hero .btn:hover{background:#2552c4}.mailcard .copy.ok:hover{background:var(--ink)}}
 
 .figs{padding-block:clamp(24px,3vw,48px) clamp(24px,3vw,48px)}
 .figs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px)}
