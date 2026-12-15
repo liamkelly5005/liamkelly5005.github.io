@@ -17,14 +17,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://liamkelly5005.github.io/share.jpg">
 <link rel="preload" href="fonts/playfair-display-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/playfair-display-500.woff2) format("woff2")}
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/hanken-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bricolage-400.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/bricolage-500.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/bricolage-600.woff2) format("woff2")}
 :root{color-scheme:light;--bg:#eaf2fc;--ink:#0d0f14;--soft:#4f5766;--body:#2b313c;--blue:#bcd9fb;--blue2:#a3caf7;--pale:#eaf3fe;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;background:#eaf2fc;background:linear-gradient(in oklab 180deg,#82afec 0,#92b9ee 10svh,#a9c8f3 24svh,#bfd6f6 36svh,#d3e3f8 48svh,#ecdfd7 60svh,#f6d3b4 74svh,#f8c492 88svh,#f7b678 100svh,#eaf2fc 100svh,#eaf2fc 100%)}
-body{margin:0;position:relative;background:transparent;color:var(--ink);font:400 18px/1.7 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;position:relative;background:transparent;color:var(--ink);font:400 18px/1.7 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 a,button{touch-action:manipulation}
 a[href],button,summary,[role=button]{cursor:pointer}
@@ -215,7 +217,7 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
 .about .intro .me{grid-row:1/span 3;max-width:none;border-radius:28px;align-self:stretch;height:100%;aspect-ratio:auto;min-height:420px;object-position:50% 20%}
 .about .intro>:not(.me){grid-column:2}
 .about .big{font-size:clamp(28px,3.3vw,46px);line-height:1.2;letter-spacing:-.025em;margin-top:clamp(20px,2.4vw,32px);max-width:24em}
-.about .intro .skills{margin-top:clamp(36px,4.5vw,72px);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.about .intro .skills{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
 .about .chips{display:block}.about .chips li{padding:0 0 8px;background:none;border-radius:0;font-size:18px;line-height:1.4}.about .chips li:hover{background:none}
 .about h3{font-weight:600;color:var(--ink);margin-bottom:12px}
 .figs{padding-block:clamp(56px,7vw,110px)}
@@ -224,6 +226,13 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
 .fig b{grid-row:1/span 2;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(84px,11vw,168px);letter-spacing:-.04em;line-height:1;font-variant-numeric:lining-nums}
 .fig span{margin:0;font-size:clamp(22px,2.4vw,34px);align-self:end;letter-spacing:-.01em}
 .fig small{margin:8px 0 0;align-self:start;font-size:17px;color:var(--soft)}
+.about .intro h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(48px,5.4vw,84px);letter-spacing:-.035em;line-height:1;margin:0}
+.about .intro .box{background:rgb(255 255 255/.34);border-radius:28px;padding:clamp(24px,3.2vw,48px)}
+.about .intro .box.t{margin-top:0}
+.about .intro .skills.box{margin-top:clamp(16px,2vw,24px)}
+.about h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(22px,1.8vw,27px);letter-spacing:-.02em;line-height:1.1;margin:0 0 16px;white-space:nowrap;color:var(--ink)}
+.about .big{margin-top:clamp(18px,2vw,26px)}
+.about .chips li{font-size:17px}
 @media(max-width:900px){.about .intro .skills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.about .intro{grid-template-columns:minmax(0,1fr)}.about .intro .me{grid-row:auto;max-width:300px;height:auto;aspect-ratio:4/5;min-height:0;margin-bottom:28px}.about .intro>:not(.me){grid-column:1}.fig{grid-template-columns:minmax(0,1fr)}.fig b{grid-row:auto}}
 @media(max-width:600px){.about .intro{grid-template-columns:minmax(0,1fr)}.me{grid-row:auto;max-width:260px;margin-bottom:28px}.about .intro>:not(.me){grid-column:1}}
@@ -274,9 +283,9 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
  <div class="wrap">
   <div class="intro">
    <img class="me" src="img/headshot.jpg" width="800" height="1000" alt="Liam Kelly, head and shoulders" loading="lazy">
-   <h2>About me</h2>
-   <p class="big">Outside of class, I'm always looking for ways to use AI to learn faster and get more done. I love going to startup and tech events to network and meet founders and other people building new things.</p>
-   <div class="skills">
+   <div class="box t"><h2>About me</h2>
+   <p class="big">Outside of class, I'm always looking for ways to use AI to learn faster and get more done. I love going to startup and tech events to network and meet founders and other people building new things.</p></div>
+   <div class="skills box">
     <div class="sk"><h3>Marketing</h3><ul class="chips"><li>Digital marketing</li><li>Marketing strategy</li><li>Consumer insight</li><li>Market research</li><li>Customer engagement</li></ul></div>
     <div class="sk"><h3>Data &amp; tools</h3><ul class="chips"><li>Data analysis</li><li>Excel: pivot tables, lookups</li><li>Power BI (basic)</li><li>HubSpot</li></ul></div>
     <div class="sk"><h3>How I work</h3><ul class="chips"><li>AI &amp; emerging tech</li><li>Problem-solving</li></ul></div>
