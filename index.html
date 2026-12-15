@@ -50,20 +50,16 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 @media(hover:hover) and (pointer:fine){nav .links a:hover{background:var(--pale)}nav .go:hover{background:var(--blue2)}}
 @media(max-width:640px){nav .links{display:none}}
 
-.hero{position:relative;margin:92px max(2.5vw,12px) 0;border-radius:32px;background:var(--blue);min-height:min(calc(100svh - 108px),860px);display:grid;place-items:center;padding:clamp(40px,6vw,88px) clamp(16px,4vw,64px)}
+.hero{position:relative;margin:92px max(2.5vw,12px) 0;border-radius:32px;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 20% 0%,#f3f8ff 0%,#e6f0fd 22%,#d3e5fb 45%,#bcd9fb 68%,#a6ccf7 88%,#9ac3f5 100%);min-height:min(calc(100svh - 108px),860px);display:grid;place-items:center;padding:clamp(40px,6vw,88px) clamp(16px,4vw,64px)}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.28;mix-blend-mode:multiply;pointer-events:none}
 .hero .lead{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
 .kicker{margin:0 0 clamp(8px,1.4vw,18px);font-size:clamp(13px,1.55vw,22px);letter-spacing:.3em;text-indent:.3em;line-height:1.4;max-width:none;font-weight:400}
 .hero h1{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(68px,14.5vw,216px);letter-spacing:-.035em;line-height:.95}
 .hero h1 .w{display:inline-block}
-.faces{position:absolute;inset:0;z-index:1;margin:0;padding:0;list-style:none;pointer-events:none}
-.faces li{position:absolute;left:var(--x);top:var(--y);width:calc(var(--s,1) * clamp(64px,8.2vw,124px));aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--pale)}
-.faces img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 32px;margin-top:clamp(28px,4vw,52px)}
 @media(max-width:760px){
- .hero{min-height:0;padding-block:28px 40px;grid-template-columns:minmax(0,1fr)}
- .faces{position:static;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 28px}
- .faces li{position:static;width:auto}
- .kicker{letter-spacing:.16em;text-indent:.16em}
+ .hero{min-height:min(72svh,620px);padding-block:40px;grid-template-columns:minmax(0,1fr)}
+   .kicker{letter-spacing:.16em;text-indent:.16em}
 }
 .btn{display:inline-flex;align-items:center;min-height:68px;padding:0 40px;border-radius:14px;font-weight:600;font-size:20px;white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--blue);border:0;font-family:inherit;transition:background-color .2s ease}
 .hero .btn{background:var(--ink);color:#fff}
@@ -215,18 +211,6 @@ footer{margin-top:clamp(80px,10vw,140px);padding:22px 0 32px;font-size:15px;colo
 </nav>
 
 <header class="hero" id="top">
- <ul class="faces" aria-hidden="true">
-  <li style="--x:8%;--y:7%;--s:1"><img src="img/rebase.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:23%;--y:3%;--s:0.9"><img src="img/tunnel.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:68%;--y:3%;--s:1"><img src="img/frontline.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:84%;--y:8%;--s:0.95"><img src="img/creator-cup.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:3%;--y:38%;--s:0.95"><img src="img/dresden.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:89%;--y:40%;--s:1"><img src="img/coill-award.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:7%;--y:66%;--s:0.9"><img src="img/amsterdam.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:21%;--y:72%;--s:1"><img src="img/berlin.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:71%;--y:72%;--s:0.95"><img src="img/whopathon.jpg" alt="" width="124" height="155" decoding="async"></li>
-  <li style="--x:85%;--y:64%;--s:0.9"><img src="img/coill-team.jpg" alt="" width="124" height="155" decoding="async"></li>
- </ul>
  <div class="lead">
   <p class="kicker">marketing, innovation &amp; technology</p>
   <h1 aria-label="Liam Kelly"><span class="w" aria-hidden="true">Liam</span> <span class="w" aria-hidden="true">Kelly.</span></h1>
@@ -537,7 +521,6 @@ if(window.gsap){
  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
   // one page-load moment: the photo settles first, the headline waits a beat and lands slowly, then the rest follows. from() keeps content visible if GSAP fails to load.
   gsap.timeline({defaults:{ease:'expo.out'}})
-   .from('.faces li',{scale:.7,opacity:0,duration:1,stagger:.06},0)
    .from('.hero .kicker',{y:12,opacity:0,duration:.8},.3)
    .from('.hero h1 .w',{yPercent:35,opacity:0,duration:1.6,stagger:.16},.45)
    .from('.hero .cta',{y:16,opacity:0,duration:.9},1.2);
