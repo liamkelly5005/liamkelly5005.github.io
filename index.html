@@ -182,13 +182,13 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s var(--ease)}.js .rv.in{opacity:1;transform:none}
 @media(min-width:901px) and (min-height:680px){.xp{padding:0;height:calc(100svh + var(--n) * 30svh)}.xp>.wrap{position:sticky;top:0;min-height:100svh;align-content:center;align-items:start}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
-.step{padding:0 0 44px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}.lg{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgb(30 50 90/.1)}.lg:empty{background:none;box-shadow:none}.lg{overflow:hidden}.lg img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}.lg img.full{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}.lg img.pad{max-width:42px;max-height:36px}.edu li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center}.edu .lg{width:48px;height:48px}
+.step{padding:28px 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}.lg{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgb(30 50 90/.1)}.lg:empty{background:none;box-shadow:none}.lg{overflow:hidden}.lg img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}.lg img.full{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}.lg img.pad{max-width:42px;max-height:36px}.edu li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center}.edu .lg{width:48px;height:48px}
 .step .when{font-size:16px;color:var(--soft)}
 .step h3{margin-top:6px;font-size:clamp(22px,2.2vw,26px)}
 .step .org{font-weight:600;color:var(--body)}
 .step p{margin:.6em 0 0;font-size:17px;color:var(--soft)}
 .edu h3{font-size:16px;color:var(--soft);font-weight:500;letter-spacing:0;margin:44px 0 14px}
-.edu h2+h3{margin-top:44px}
+.edu h2+h3{margin-top:44px}.step+.step,.edu li+li{border-top:1px solid rgb(30 40 60/.16)}.step:first-child{padding-top:8px}.edu ul{gap:0}.edu li{padding:20px 0}.edu li:first-child{padding-top:8px}.edu li small+small{margin-top:2px}.edu h3.rv{font-size:clamp(22px,1.9vw,26px);font-weight:600;color:var(--ink);letter-spacing:-.02em;margin:36px 0 10px;padding-top:30px;border-top:1px solid rgb(30 40 60/.16)}
 .edu ul{margin:0;padding:0;list-style:none;display:grid;gap:22px}
 .edu li{font-weight:600;font-size:19px;line-height:1.4}
 .edu li small{display:block;font-weight:400;color:var(--soft);font-size:16px;margin-top:4px}
@@ -379,8 +379,7 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
   </div>
   <div class="edu">
    <h2 class="rv" data-i="4">Education</h2>
-   <h3 class="rv" data-i="5">Dublin City University</h3>
-   <ul class="rv" data-i="5"><li><span class="lg"><img class="full" src="img/logo-dcu.png" width="56" height="56" alt="" loading="lazy"></span><div>BSc Marketing, Innovation &amp; Technology<small>First Class Honours in year one</small></div></li></ul>
+   <ul class="rv" data-i="5"><li><span class="lg"><img class="full" src="img/logo-dcu.png" width="56" height="56" alt="" loading="lazy"></span><div>BSc Marketing, Innovation &amp; Technology<small>Dublin City University</small><small>First Class Honours in year one</small></div></li></ul>
    <h3 class="rv" data-i="7">Certifications</h3>
    <ul>
     <li class="rv" data-i="7"><span class="lg"><img src="img/logo-hubspot.svg" width="28" height="28" alt="" loading="lazy"></span><div>Digital Marketing<small>HubSpot Academy</small></div></li>
