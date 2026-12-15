@@ -35,6 +35,7 @@ p{margin:0 0 1.1em;max-width:62ch}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
 [id]{scroll-margin-top:84px}
 .wrap{max-width:1240px;margin:0 auto}
+.zone{position:relative;isolation:isolate}.zone:before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.18;mix-blend-mode:multiply;pointer-events:none}.z-blue{background:linear-gradient(in oklab 180deg,#a6c6f3 0,#b8d3f6 45%,#cfe0f8 100%)}.z-mix{background:linear-gradient(in oklab 168deg,#cfe0f8 0,#d9e4f6 22%,#ecdfd8 55%,#f8d6b8 100%)}.z-sun{background:linear-gradient(in oklab 180deg,#f8d6b8 0,#f7c99d 45%,#f4b883 100%)}.end{background:#e5ae7a}.z-blue .away{--bg:#e6f0fd}
 .band{padding-block:clamp(72px,9vw,150px);padding-inline:max(5vw,16px);position:relative}
 .skip{position:absolute;left:16px;top:-80px;z-index:40;background:var(--blue);color:var(--ink);padding:12px 18px;font-weight:600;border-radius:8px}
 .skip:focus{top:12px}
@@ -243,6 +244,7 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 </header>
 
 <main>
+<div class="zone z-blue">
 <section class="band about" id="about">
  <div class="wrap">
   <div class="intro">
@@ -301,6 +303,8 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
  </div>
 </section>
 
+</div>
+<div class="zone z-mix">
 <section class="band figs" aria-label="Highlights">
  <div class="wrap">
   <div class="fig"><b>1st</b><span>First Class Honours</span><small>Year one, BSc Marketing, Innovation &amp; Technology</small></div>
@@ -410,6 +414,8 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
  </div>
 </section>
 
+</div>
+<div class="zone z-sun">
 <section class="band exp" id="experience">
  <div class="wrap">
   <div>
@@ -434,6 +440,7 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
  </div>
 </section>
 
+</div>
 </main>
 
 <footer class="end"><div class="wrap"><span>&copy; <span id="yr">2026</span> Liam Kelly</span><span><a href="mailto:liamkelly5005@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/liam-kelly-706786363">LinkedIn</a></span></div></footer>
