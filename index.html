@@ -134,6 +134,7 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 .about .big{font-size:clamp(26px,3vw,38px);line-height:1.35;margin-top:32px;letter-spacing:-.02em;color:var(--ink);font-weight:500}
 .about .wrap>.intro>p:not(.big){color:var(--soft)}
 .about h3{font-size:16px;color:var(--soft);font-weight:500;letter-spacing:0;margin:0 0 14px}
+.me{width:clamp(140px,16vw,200px);height:auto;aspect-ratio:1;border-radius:24px;object-fit:cover;margin-bottom:clamp(24px,3vw,40px)}
 .skills{display:grid;gap:36px;padding-top:clamp(0px,4.5vw,64px)}
 .away{--bg:#d3e4fa;--ink:#0d0f14;--soft:#46506a;--body:#2b313c;color:var(--ink);--p:clamp(24px,4vw,56px);grid-column:1/-1;margin-top:clamp(24px,4vw,56px);border-radius:28px;padding:var(--p);overflow:hidden;background:var(--bg)}
 .deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;grid-template-areas:"turn head" "turn side";column-gap:clamp(20px,3vw,48px);min-height:clamp(560px,58vw,780px)}
@@ -193,7 +194,7 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 </style>
 </head>
 <body>
-<a class="skip" href="#built">Skip to content</a>
+<a class="skip" href="#about">Skip to content</a>
 
 <nav id="nav" aria-label="Main">
  <div class="wrap">
@@ -221,6 +222,65 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 </header>
 
 <main>
+<section class="band about" id="about">
+ <div class="wrap">
+  <div class="intro">
+   <img class="me" src="img/headshot.jpg" width="800" height="800" alt="Liam Kelly, head and shoulders" loading="lazy">
+   <h2>About me</h2>
+   <p class="big">I'm in my second year at DCU and aiming for another First. Outside class I take courses on LinkedIn Learning and HubSpot Academy, and I go to startup events to meet founders.</p>
+   <p>I'm most interested in AI tools and how they change the way marketers and small teams work.</p>
+  </div>
+  <div class="skills">
+   <div class="sk"><h3>Marketing</h3><ul class="chips"><li>Digital marketing</li><li>Marketing strategy</li><li>Consumer insight</li><li>Market research</li><li>Customer engagement</li></ul></div>
+   <div class="sk"><h3>Data &amp; tools</h3><ul class="chips"><li>Data analysis</li><li>Excel: pivot tables, lookups</li><li>Power BI (basic)</li><li>HubSpot</li></ul></div>
+   <div class="sk"><h3>How I work</h3><ul class="chips"><li>AI &amp; emerging tech</li><li>Problem-solving</li></ul></div>
+  </div>
+  <div class="away" id="away">
+      <div class="deck">
+    <h2>Away from work</h2>
+    <div class="turn" id="turn">
+     <div class="disc"></div>
+     <div class="sheen" aria-hidden="true"></div>
+     <img class="arm" src="img/tonearm.webp" alt="" aria-hidden="true" width="1400" height="260">
+     <button class="obj" data-set="music" aria-controls="pane" aria-pressed="false" aria-label="Music: open photos" data-title="Music"><img src="img/cover-music.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Music</span></button>
+     <button class="obj" data-set="fashion" aria-controls="pane" aria-pressed="false" aria-label="Fashion: open photos" data-title="Fashion"><img src="img/cover-fashion.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Fashion</span></button>
+     <button class="obj" data-set="travel" aria-controls="pane" aria-pressed="false" aria-label="Travel: open photos" data-title="Travel"><img src="img/cover-travel.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Travel</span></button>
+     <button class="obj" data-set="music" tabindex="-1" aria-hidden="true"><img src="img/cover-music.jpg" alt="" width="640" height="640"><span class="tip">Music</span></button>
+     <button class="obj" data-set="fashion" tabindex="-1" aria-hidden="true"><img src="img/cover-fashion.jpg" alt="" width="640" height="640"><span class="tip">Fashion</span></button>
+     <button class="obj" data-set="travel" tabindex="-1" aria-hidden="true"><img src="img/cover-travel.jpg" alt="" width="640" height="640"><span class="tip">Travel</span></button>
+    </div>
+    <div class="side">
+     <p class="hint" id="hint">Spin the record and pick a track.</p>
+     <div class="pane" id="pane" hidden>
+      <h3 aria-live="polite"></h3>
+      <div class="cine" id="cine" aria-roledescription="slideshow">
+    <div class="stage">
+     <figure class="shot on" data-set="music"><video src="vid/imma-burst.mp4" poster="vid/imma-burst.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: the crowd and lights at IMMA, Dublin"></video></figure>
+     <figure class="shot" data-set="music"><video src="vid/men-i-trust.mp4" poster="vid/men-i-trust.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: Men I Trust on stage under blue lights"></video></figure>
+     <figure class="shot" data-set="music"><video src="vid/tent-lights.mp4" poster="vid/tent-lights.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: stage lights and raised hands in a festival tent"></video></figure>
+     <figure class="shot" data-set="fashion"><img width="1800" height="1200" src="img/tunnel.jpg" alt="Liam in a knitted vest and wide jeans in a graffiti tunnel" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/dresden.jpg" alt="Liam in a brown jumper and wide jeans in front of the Frauenkirche, Dresden" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/amsterdam.jpg" alt="Liam walking down a street in Amsterdam in a navy jumper and wide black trousers" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1170" height="1560" src="img/malta-sunset.jpg" alt="Sunset over the bay from a rooftop in Malta" loading="lazy"></figure>
+     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/berlin.jpg" alt="Liam in front of the Brandenburg Gate in Berlin" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1012" height="1800" src="img/sorapis.jpg" alt="The turquoise Lago di Sorapis below a rock spire in the Dolomites" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/seceda.jpg" alt="Snow-dusted peaks at Seceda in the Dolomites" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/venice.jpg" alt="A quiet canal with moored boats in Venice" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/budapest.jpg" alt="The Hungarian Parliament lit up at night" loading="lazy"></figure>
+     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/prague.jpg" alt="The Lennon Wall in Prague" loading="lazy"></figure>
+     <button class="nav prev" aria-label="Previous photo">←</button>
+     <button class="nav next" aria-label="Next photo">→</button>
+     <span class="count" aria-live="polite"></span>
+    </div>
+    <div class="thumbs" aria-label="Choose a photo"></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band figs" aria-label="Highlights">
  <div class="wrap">
   <div class="fig"><b>1st</b><span>First Class Honours</span><small>Year one, BSc Marketing, Innovation &amp; Technology</small></div>
@@ -354,63 +414,6 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
  </div>
 </section>
 
-<section class="band about" id="about">
- <div class="wrap">
-  <div class="intro">
-   <h2>About me</h2>
-   <p class="big">I'm in my second year at DCU and aiming for another First. Outside class I take courses on LinkedIn Learning and HubSpot Academy, and I go to startup events to meet founders.</p>
-   <p>I'm most interested in AI tools and how they change the way marketers and small teams work.</p>
-  </div>
-  <div class="skills">
-   <div class="sk"><h3>Marketing</h3><ul class="chips"><li>Digital marketing</li><li>Marketing strategy</li><li>Consumer insight</li><li>Market research</li><li>Customer engagement</li></ul></div>
-   <div class="sk"><h3>Data &amp; tools</h3><ul class="chips"><li>Data analysis</li><li>Excel: pivot tables, lookups</li><li>Power BI (basic)</li><li>HubSpot</li></ul></div>
-   <div class="sk"><h3>How I work</h3><ul class="chips"><li>AI &amp; emerging tech</li><li>Problem-solving</li></ul></div>
-  </div>
-  <div class="away" id="away">
-      <div class="deck">
-    <h2>Away from work</h2>
-    <div class="turn" id="turn">
-     <div class="disc"></div>
-     <div class="sheen" aria-hidden="true"></div>
-     <img class="arm" src="img/tonearm.webp" alt="" aria-hidden="true" width="1400" height="260">
-     <button class="obj" data-set="music" aria-controls="pane" aria-pressed="false" aria-label="Music: open photos" data-title="Music"><img src="img/cover-music.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Music</span></button>
-     <button class="obj" data-set="fashion" aria-controls="pane" aria-pressed="false" aria-label="Fashion: open photos" data-title="Fashion"><img src="img/cover-fashion.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Fashion</span></button>
-     <button class="obj" data-set="travel" aria-controls="pane" aria-pressed="false" aria-label="Travel: open photos" data-title="Travel"><img src="img/cover-travel.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Travel</span></button>
-     <button class="obj" data-set="music" tabindex="-1" aria-hidden="true"><img src="img/cover-music.jpg" alt="" width="640" height="640"><span class="tip">Music</span></button>
-     <button class="obj" data-set="fashion" tabindex="-1" aria-hidden="true"><img src="img/cover-fashion.jpg" alt="" width="640" height="640"><span class="tip">Fashion</span></button>
-     <button class="obj" data-set="travel" tabindex="-1" aria-hidden="true"><img src="img/cover-travel.jpg" alt="" width="640" height="640"><span class="tip">Travel</span></button>
-    </div>
-    <div class="side">
-     <p class="hint" id="hint">Spin the record and pick a track.</p>
-     <div class="pane" id="pane" hidden>
-      <h3 aria-live="polite"></h3>
-      <div class="cine" id="cine" aria-roledescription="slideshow">
-    <div class="stage">
-     <figure class="shot on" data-set="music"><video src="vid/imma-burst.mp4" poster="vid/imma-burst.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: the crowd and lights at IMMA, Dublin"></video></figure>
-     <figure class="shot" data-set="music"><video src="vid/men-i-trust.mp4" poster="vid/men-i-trust.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: Men I Trust on stage under blue lights"></video></figure>
-     <figure class="shot" data-set="music"><video src="vid/tent-lights.mp4" poster="vid/tent-lights.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: stage lights and raised hands in a festival tent"></video></figure>
-     <figure class="shot" data-set="fashion"><img width="1800" height="1200" src="img/tunnel.jpg" alt="Liam in a knitted vest and wide jeans in a graffiti tunnel" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/dresden.jpg" alt="Liam in a brown jumper and wide jeans in front of the Frauenkirche, Dresden" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/amsterdam.jpg" alt="Liam walking down a street in Amsterdam in a navy jumper and wide black trousers" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img width="1170" height="1560" src="img/malta-sunset.jpg" alt="Sunset over the bay from a rooftop in Malta" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/berlin.jpg" alt="Liam in front of the Brandenburg Gate in Berlin" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1012" height="1800" src="img/sorapis.jpg" alt="The turquoise Lago di Sorapis below a rock spire in the Dolomites" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/seceda.jpg" alt="Snow-dusted peaks at Seceda in the Dolomites" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/venice.jpg" alt="A quiet canal with moored boats in Venice" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/budapest.jpg" alt="The Hungarian Parliament lit up at night" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/prague.jpg" alt="The Lennon Wall in Prague" loading="lazy"></figure>
-     <button class="nav prev" aria-label="Previous photo">←</button>
-     <button class="nav next" aria-label="Next photo">→</button>
-     <span class="count" aria-live="polite"></span>
-    </div>
-    <div class="thumbs" aria-label="Choose a photo"></div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
 </main>
 
 <footer class="end"><div class="wrap"><span>&copy; <span id="yr">2026</span> Liam Kelly</span><span><a href="mailto:liamkelly5005@gmail.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/liam-kelly-706786363">LinkedIn</a></span></div></footer>
