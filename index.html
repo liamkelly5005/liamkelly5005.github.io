@@ -65,11 +65,6 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 .btn{display:inline-flex;align-items:center;min-height:68px;padding:0 40px;border-radius:14px;font-weight:600;font-size:20px;white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--blue);border:0;font-family:inherit;transition:background-color .2s ease}
 .sky{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 72%,transparent 100%);mask-image:linear-gradient(#000 72%,transparent 100%)}
 .dots{position:absolute;inset:0;width:100%;height:100%}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
-.b1{left:-12%;top:-18%;width:62vw;height:62vw;background:#6aa4f0;opacity:.6}
-.b2{right:-14%;bottom:-24%;width:66vw;height:58vw;background:#f7b06a;opacity:.7}
-.b3{left:30%;top:18%;width:46vw;height:40vw;background:#fff;opacity:.55}
-.b4{right:-8%;top:-14%;width:40vw;height:40vw;background:#9cc7ff;opacity:.55}
 .veil{display:none;position:absolute;left:0;right:0;top:0;height:140%;z-index:1;pointer-events:none;background:linear-gradient(0deg,#f4f8fd 0,#f4f8fd 72%,rgb(244 248 253/0) 100%)}
 .js-intro .veil{display:block}
 .hero .lead{z-index:2}
@@ -225,7 +220,6 @@ nav .go{text-decoration:none;font-weight:600;font-size:16px;min-height:44px;disp
 
 <header class="hero" id="top">
  <div class="sky" aria-hidden="true">
-  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
   <canvas class="dots"></canvas>
  </div>
  <div class="veil" aria-hidden="true"></div>
@@ -531,20 +525,22 @@ if(window.gsap){
   document.documentElement.classList.add('js-intro');
   // split the name into letters so it can appear one by one (the h1 keeps its aria-label)
   $('h1 .w').forEach(w=>{w.innerHTML=[...w.textContent].map(c=>`<span class="ch">${c}</span>`).join('')});
-  // ambient sky: four soft colour blobs drift slowly so the gradient keeps flowing; paused when the hero is off screen
-  $('.blob').forEach((el,i)=>gsap.to(el,{x:()=>gsap.utils.random(-14,14,1)+'vw',y:()=>gsap.utils.random(-10,10,1)+'vh',scale:gsap.utils.random(.9,1.2),duration:gsap.utils.random(9,14),ease:'sine.inOut',repeat:-1,yoyo:true,delay:-i*3}));
-  // techy layer: a field of small dots whose size ripples in slow waves, and which swell where the pointer is
+  // dot field: soft light dots swell in slow waves on their own, ripples spread out from random points, and the dots grow around the pointer
   const cv=$('.dots')[0],cx=cv.getContext('2d');let W=0,H=0,mx=-999,my=-999,vis=true;
   const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',size);
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
   hero.addEventListener('pointerleave',()=>{mx=my=-999});
-  const GAP=30;
-  gsap.ticker.add(t=>{if(!vis)return;cx.clearRect(0,0,W,H);cx.fillStyle='rgb(22 34 68)';
+  const GAP=30,rip=[];let nextRip=1.5;
+  gsap.ticker.add(t=>{if(!vis)return;
+   if(t>nextRip){rip.push({x:Math.random()*W,y:Math.random()*H*.85,t0:t});nextRip=t+2.6+Math.random()*2;if(rip.length>4)rip.shift()}
+   cx.clearRect(0,0,W,H);cx.fillStyle='#fff';
    for(let y=GAP/2;y<H;y+=GAP)for(let x=GAP/2;x<W;x+=GAP){
-    const w=Math.sin(x*.009+t*.7)+Math.sin(y*.011-t*.55)+Math.sin((x+y)*.006+t*.4);
-    let r=1.15+.75*(w+3)/6*2;const dx=x-mx,dy=y-my,dd=dx*dx+dy*dy;if(dd<22500)r+=2.4*(1-Math.sqrt(dd)/150);
-    cx.globalAlpha=.13+.2*(w+3)/6;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill()}});
-    new IntersectionObserver(([e])=>{vis=e.isIntersecting;gsap.globalTimeline.paused(!vis)}).observe(hero);
+    const w=Math.sin(x*.009+t*.7)+Math.sin(y*.011-t*.55)+Math.sin((x+y)*.006+t*.4),k=(w+3)/6;
+    let r=1.2+1.6*k,a=.22+.3*k;
+    for(const q of rip){const age=t-q.t0;if(age>6)continue;const d=Math.hypot(x-q.x,y-q.y),e=(d-age*150)/38,f=Math.exp(-e*e)*(1-age/6);r+=3.4*f;a+=.45*f}
+    const dx=x-mx,dy=y-my,dd=dx*dx+dy*dy;if(dd<26000){const f=1-Math.sqrt(dd)/161;r+=3.2*f;a+=.4*f}
+    cx.globalAlpha=Math.min(a,.95);cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill()}});
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;gsap.globalTimeline.paused(!vis)}).observe(hero);
   // intro: the name appears, the gradient wipes in from the top, the lines fade down, the buttons land hard
   gsap.set($('.does,.kicker'),{opacity:0,y:-30});
   gsap.set($('.sky'),{opacity:0});
