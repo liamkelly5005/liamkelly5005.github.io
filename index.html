@@ -567,7 +567,7 @@ else rv.forEach(e=>{if(e.getBoundingClientRect().top<H*.86)e.classList.add('in')
 const q=()=>{if(!t)t=requestAnimationFrame(upd)};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);upd()})();
 
 (()=>{const c=document.querySelector('.cdots'),card=document.querySelector('.ccard'),inner=document.querySelector('.cta-end .inner');if(!c||!card)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){card.classList.add('in');inner.classList.add('in');o.disconnect()}},{threshold:0,rootMargin:'0px 0px -14% 0px'}).observe(card);
+new IntersectionObserver(en=>{const v=en[0].isIntersecting;card.classList.toggle('in',v);inner.classList.toggle('in',v)},{threshold:0,rootMargin:'0px 0px -14% 0px'}).observe(card);
 const x=c.getContext('2d');let W=0,H=0,D=1,mx=-999,my=-999,vis=false,raf=0;const G=34;
 const size=()=>{D=Math.min(devicePixelRatio||1,2);W=card.clientWidth;H=card.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)};
 const draw=t=>{x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.6)';for(let i=G/2;i<W;i+=G)for(let j=G/2;j<H;j+=G){let r=1.5+1.6*(Math.sin(t*.0011+i*.018+j*.013)*.5+.5);const d=Math.hypot(i-mx,j-my);if(d<150)r+=3.4*(1-d/150);x.beginPath();x.arc(i,j,r,0,6.2832);x.fill()}};
