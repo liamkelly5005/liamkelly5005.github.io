@@ -180,7 +180,7 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
 .exp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,7vw,112px);align-items:start}
 .steps{margin:44px 0 0}
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s var(--ease)}.js .rv.in{opacity:1;transform:none}
-@media(min-width:901px) and (min-height:680px){.xp{padding:0;height:calc(100svh + var(--n) * 30svh)}.xp>.wrap{position:sticky;top:0;min-height:100svh;align-content:center;align-items:start}}
+@media(min-width:901px) and (min-height:680px){.xp{padding:0;height:calc(100svh + var(--n) * 30svh)}.xp>.wrap{position:sticky;top:0;min-height:calc(100svh - 190px);align-content:center;align-items:start}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 .step{padding:28px 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}.lg{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgb(30 50 90/.1)}.lg:empty{background:none;box-shadow:none}.lg{overflow:hidden}.lg img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}.lg img.full{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}.lg img.pad{max-width:42px;max-height:36px}.edu li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center}.edu .lg{width:48px;height:48px}
 .step .when{font-size:16px;color:var(--soft)}
@@ -390,49 +390,6 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
  </div>
 </section>
 
-<section class="band awayband" aria-label="Away from work"><div class="wrap"><div class="away" id="away">
-      <div class="deck">
-    <h2>Away from work</h2>
-    <div class="turn" id="turn">
-     <div class="disc"></div>
-     <div class="sheen" aria-hidden="true"></div>
-     <img class="arm" src="img/tonearm.webp" alt="" aria-hidden="true" width="1400" height="260">
-     <button class="obj" data-set="music" aria-controls="pane" aria-pressed="false" aria-label="Music: open photos" data-title="Music"><img src="img/cover-music.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Music</span></button>
-     <button class="obj" data-set="fashion" aria-controls="pane" aria-pressed="false" aria-label="Fashion: open photos" data-title="Fashion"><img src="img/cover-fashion.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Fashion</span></button>
-     <button class="obj" data-set="travel" aria-controls="pane" aria-pressed="false" aria-label="Travel: open photos" data-title="Travel"><img src="img/cover-travel.jpg" alt="" width="640" height="640"><span class="tip" aria-hidden="true">Travel</span></button>
-     <button class="obj" data-set="music" tabindex="-1" aria-hidden="true"><img src="img/cover-music.jpg" alt="" width="640" height="640"><span class="tip">Music</span></button>
-     <button class="obj" data-set="fashion" tabindex="-1" aria-hidden="true"><img src="img/cover-fashion.jpg" alt="" width="640" height="640"><span class="tip">Fashion</span></button>
-     <button class="obj" data-set="travel" tabindex="-1" aria-hidden="true"><img src="img/cover-travel.jpg" alt="" width="640" height="640"><span class="tip">Travel</span></button>
-    </div>
-    <div class="side">
-     <p class="hint" id="hint">Spin the record and pick a track.</p>
-     <div class="pane" id="pane" hidden>
-      <h3 aria-live="polite"></h3>
-      <div class="cine" id="cine" aria-roledescription="slideshow">
-    <div class="stage">
-     <figure class="shot on" data-set="music"><video src="vid/imma-burst.mp4" poster="vid/imma-burst.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: the crowd and lights at IMMA, Dublin"></video></figure>
-     <figure class="shot" data-set="music"><video src="vid/men-i-trust.mp4" poster="vid/men-i-trust.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: Men I Trust on stage under blue lights"></video></figure>
-     <figure class="shot" data-set="music"><video src="vid/tent-lights.mp4" poster="vid/tent-lights.jpg" muted loop playsinline preload="metadata" controls aria-label="Video: stage lights and raised hands in a festival tent"></video></figure>
-     <figure class="shot" data-set="fashion"><img width="1800" height="1200" src="img/tunnel.jpg" alt="Liam in a knitted vest and wide jeans in a graffiti tunnel" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/dresden.jpg" alt="Liam in a brown jumper and wide jeans in front of the Frauenkirche, Dresden" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/amsterdam.jpg" alt="Liam walking down a street in Amsterdam in a navy jumper and wide black trousers" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img width="1170" height="1560" src="img/malta-sunset.jpg" alt="Sunset over the bay from a rooftop in Malta" loading="lazy"></figure>
-     <figure class="shot" data-set="fashion"><img width="1350" height="1800" src="img/berlin.jpg" alt="Liam in front of the Brandenburg Gate in Berlin" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1012" height="1800" src="img/sorapis.jpg" alt="The turquoise Lago di Sorapis below a rock spire in the Dolomites" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/seceda.jpg" alt="Snow-dusted peaks at Seceda in the Dolomites" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/venice.jpg" alt="A quiet canal with moored boats in Venice" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/budapest.jpg" alt="The Hungarian Parliament lit up at night" loading="lazy"></figure>
-     <figure class="shot" data-set="travel"><img width="1350" height="1800" src="img/prague.jpg" alt="The Lennon Wall in Prague" loading="lazy"></figure>
-     <button class="nav prev" aria-label="Previous photo">←</button>
-     <button class="nav next" aria-label="Next photo">→</button>
-     <span class="count" aria-live="polite"></span>
-    </div>
-    <div class="thumbs" aria-label="Choose a photo"></div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div></div></section>
 </div>
 </main>
 
@@ -454,7 +411,7 @@ const upd=()=>{tick=0;const desk=matchMedia('(min-width:901px)').matches,sh=pw.q
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 // away from work: a record you can spin; each track opens its photos on the right
-const cine=document.getElementById('cine'),shots=[...cine.querySelectorAll('.shot')];
+if(document.getElementById('cine')){const cine=document.getElementById('cine'),shots=[...cine.querySelectorAll('.shot')];
 const ready=m=>!m||(m.tagName==='IMG'?m.complete&&m.naturalWidth>0:m.readyState>=2);const done=e=>{const f=e.target.closest&&e.target.closest('.shot');if(f)f.classList.remove('wait')};cine.addEventListener('load',done,true);cine.addEventListener('loadeddata',done,true);
 const warm=()=>{cine.querySelectorAll('.shot img').forEach(i=>{i.loading='eager'});cine.querySelectorAll('.shot video').forEach(v=>{v.preload='auto'});warm.done=1};
 if('IntersectionObserver' in window){new IntersectionObserver((en,o)=>{if(en.some(x=>x.isIntersecting)){warm();o.disconnect()}},{rootMargin:'1800px 0px'}).observe(cine)}else warm();
@@ -529,6 +486,7 @@ turn.addEventListener('pointermove',e=>{
 });
 const release=()=>{if(!drag)return;if(dragged){goal=Math.round((rot+drag.v*260)/STEP)*STEP;turn.classList.remove('drag');setTimeout(()=>{dragged=false})}drag=null};
 turn.addEventListener('pointerup',release);turn.addEventListener('pointercancel',release);
+}
 
 if(window.gsap){
  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
