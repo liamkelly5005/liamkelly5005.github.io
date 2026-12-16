@@ -44,7 +44,7 @@ p{margin:0 0 1.1em;max-width:62ch}
 .talk{position:relative}.tmenu{position:absolute;top:calc(100% + 10px);right:0;margin:0;padding:8px;list-style:none;min-width:210px;background:#fff;border-radius:16px;box-shadow:0 24px 48px -16px rgb(13 15 20/.35);transform-origin:90% 0;animation:tin .22s var(--ease)}.tmenu[hidden]{display:none}.tmenu li[hidden]{display:none}.tmenu a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;transition:background-color .15s ease}.tmenu a:hover,.tmenu a:focus-visible{background:var(--pale)}.tmenu svg{width:24px;height:24px;fill:#2f5fe0;flex:none}@keyframes tin{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.tmenu{animation:none}}
 .agrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,1.6vw,20px) clamp(32px,5vw,88px);align-items:stretch}
 .agrid .aphoto{grid-row:1/span 2;width:100%;height:100%;min-height:420px;object-fit:cover;object-position:50% 20%;border-radius:28px}
-.agrid .askills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.agrid .askills{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px)}
 .agrid .askills h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(22px,1.8vw,27px);letter-spacing:-.02em;margin:0 0 14px;white-space:nowrap}
 .agrid .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.agrid .chips li{padding:7px 13px;background:rgb(255 255 255/.62);border-radius:10px;font-size:16px;line-height:1.3;transition:background-color .2s ease}@media(hover:hover) and (pointer:fine){.agrid .chips li:hover{background:var(--blue)}}
 .agrid>.box{background:rgb(255 255 255/.34);border-radius:28px;padding:clamp(16px,1.7vw,26px) clamp(22px,2.6vw,40px)}.agrid .serif{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(40px,4vw,62px);letter-spacing:-.035em;line-height:1;margin:0}
@@ -323,18 +323,16 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
 
 <main>
 <div class="zone z-blue">
-<section class="band xp" id="about" style="--n:6">
+<section class="band xp" id="about" style="--n:4">
  <div class="wrap agrid">
   <img class="aphoto rv" data-i="0" src="img/headshot.jpg" width="800" height="1000" alt="Liam Kelly, head and shoulders">
   <div class="box rv" data-i="0"><h2 class="serif">About me</h2><p class="big">Outside of class, I'm always looking for ways to use AI to learn faster and get more done. I love going to startup and tech events to network and meet founders and other people building new things.</p></div>
   <div class="box askills rv" data-i="1">
-   <div class="sk"><h3>Interests</h3><ul class="chips"><li>AI &amp; emerging tech</li><li>AI optimisation</li><li>Problem-solving</li><li>Sales</li><li>Customer advice</li><li>Customer journey</li></ul></div>
-   <div class="sk rv" data-i="2"><h3>Data &amp; tools</h3><ul class="chips"><li>Data analysis</li><li>Excel: pivot tables, lookups</li><li>Power BI (basic)</li></ul></div>
-   <div class="sk rv" data-i="3"><h3>How I work</h3><ul class="chips"><li>Team leadership</li><li>Event operations</li><li>Pitching</li><li>Talent scouting</li></ul></div>
+   <div class="sk"><h3>Interests</h3><ul class="chips"><li>AI &amp; emerging tech</li><li>AI optimisation</li><li>Process automation</li><li>Problem-solving</li><li>Consulting</li><li>Sales</li><li>Customer advice</li><li>Customer journey</li><li>Digital marketing</li><li>Social media marketing</li></ul></div>
   </div>
   <div class="wins">
-   <div class="fig box rv" data-i="4"><b>1st</b><span>First Class Honours</span><small>Year one, BSc Marketing, Innovation &amp; Technology</small></div>
-   <div class="fig box rv" data-i="5"><b>2nd</b><span>Deloitte x ISCG case study</span><small>Consultancy case competition</small></div>
+   <div class="fig box rv" data-i="2"><b>1st</b><span>First Class Honours</span><small>Year one, BSc Marketing, Innovation &amp; Technology</small></div>
+   <div class="fig box rv" data-i="3"><b>2nd</b><span>Deloitte x ISCG case study</span><small>Consultancy case competition</small></div>
   </div>
  </div>
 </section>
