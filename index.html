@@ -128,7 +128,7 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
 .mail{position:relative;display:inline-block}
 .mail .btn{cursor:pointer}
 .mailcard{position:absolute;left:50%;translate:-50% 0;top:calc(100% + 12px);z-index:5;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 14px;min-width:min(420px,calc(100vw - 32px));padding:16px 16px 16px 22px;border-radius:16px;background:#fff;box-shadow:0 24px 60px -18px rgb(20 40 90/.35);transform-origin:top center}
-.mailcard[hidden]{display:none}
+.mailcard[hidden]{display:none}.mailcard.up{top:auto;bottom:calc(100% + 12px);transform-origin:bottom center;text-align:left}.cta-end .mail{position:relative;display:inline-block}.cta-end .mailcard .copy:hover{background:var(--blue2)}
 .mailcard:not([hidden]){animation:pop .18s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.96)}}
 .mailcard .addr{font-weight:600;font-size:17px;user-select:all;white-space:nowrap}
@@ -182,7 +182,7 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s var(--ease)}.js .rv.in{opacity:1;transform:none}
 .xp.pinned{padding:0;height:calc(100svh + var(--n) * 30svh)}.xp.pinned>.wrap{position:sticky;top:0;min-height:100svh;align-content:center;align-items:start}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
-.cta-end{padding-block:clamp(40px,6vw,96px) clamp(56px,7vw,110px)}.ccard{position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(24px,3vw,40px);background:linear-gradient(160deg,rgb(176 202 245/.62) 0%,rgb(214 228 249/.5) 55%,rgb(255 255 255/.34) 100%);padding:clamp(64px,10vw,150px) clamp(22px,5vw,80px);text-align:center;box-shadow:0 24px 50px -34px rgb(120 70 30/.35)}.cdots{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.cta-end .inner{position:relative;max-width:900px;margin:0 auto}.cta-end h2{font-size:clamp(42px,7vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:600;margin:0;text-wrap:balance;color:#0d0f14}.cta-end p{margin:clamp(22px,2.6vw,36px) auto 0;max-width:28em;font-size:clamp(19px,1.8vw,26px);line-height:1.45;color:#0d0f14}.cta-end .row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center;margin-top:clamp(30px,3.6vw,52px)}.cta-end .go{display:inline-flex;align-items:center;min-height:68px;padding:0 44px;border-radius:14px;background:#2f5fe0;color:#fff;font-weight:600;font-size:20px;text-decoration:none;transition:background .15s ease,transform .2s ease}.cta-end .go:hover{background:#2552c4;transform:translateY(-2px)}.cta-end .go:focus-visible,.cta-end .alt:focus-visible{outline:3px solid #0d0f14;outline-offset:3px}.cta-end .alt{font-weight:600;font-size:19px;color:#0d0f14;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;min-height:44px;display:inline-flex;align-items:center}
+.cta-end{padding-block:clamp(40px,6vw,96px) clamp(56px,7vw,110px)}.ccard{position:relative;overflow:hidden;isolation:isolate;border-radius:clamp(24px,3vw,40px);background:linear-gradient(160deg,rgb(176 202 245/.62) 0%,rgb(214 228 249/.5) 55%,rgb(255 255 255/.34) 100%);padding:clamp(64px,10vw,150px) clamp(22px,5vw,80px);text-align:center;box-shadow:0 24px 50px -34px rgb(120 70 30/.35)}.cdots{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.cta-end .inner{position:relative;max-width:900px;margin:0 auto}.cta-end h2{font-size:clamp(42px,7vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:600;margin:0;text-wrap:balance;color:#0d0f14}.cta-end p{margin:clamp(22px,2.6vw,36px) auto 0;max-width:28em;font-size:clamp(19px,1.8vw,26px);line-height:1.45;color:#0d0f14}.cta-end .row{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center;margin-top:clamp(30px,3.6vw,52px)}.cta-end .go{border:0;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:68px;padding:0 44px;border-radius:14px;background:#2f5fe0;color:#fff;font-weight:600;font-size:20px;text-decoration:none;transition:background .15s ease,transform .2s ease}.cta-end .go:hover{background:#2552c4;transform:translateY(-2px)}.cta-end .go:focus-visible,.cta-end .alt:focus-visible{outline:3px solid #0d0f14;outline-offset:3px}.cta-end .alt{font-weight:600;font-size:19px;color:#0d0f14;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;min-height:44px;display:inline-flex;align-items:center}
 .js .ccard{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1.1s var(--ease)}.js .ccard.in{opacity:1;transform:none}.js .cta-end .inner>*{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s var(--ease)}.js .cta-end .inner.in>*{opacity:1;transform:none}.js .cta-end .inner.in>:nth-child(1){transition-delay:.35s}.js .cta-end .inner.in>:nth-child(2){transition-delay:.7s}.js .cta-end .inner.in>:nth-child(3){transition-delay:1.05s}
 @media(prefers-reduced-motion:reduce){.js .ccard,.js .cta-end .inner>*{opacity:1;transform:none;transition:none}}
 .step{padding:28px 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}.lg{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgb(30 50 90/.1)}.lg:empty{background:none;box-shadow:none}.lg{overflow:hidden}.lg img{max-width:34px;max-height:34px;width:auto;height:auto;display:block}.lg img.full{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover}.lg img.pad{max-width:42px;max-height:36px}.edu li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:center}.edu .lg{width:48px;height:48px}
@@ -397,7 +397,7 @@ nav .go{border:0;font-family:inherit;cursor:pointer;text-decoration:none;font-we
    <div class="inner">
     <h2 id="ctah">Let's grab a coffee!</h2>
     <p>I'm looking for opportunities for 2027 and beyond. If you have a role, an introduction or some advice, I'd love to hear it!</p>
-    <div class="row"><a class="go" href="mailto:liamkelly5005@gmail.com?subject=Hello%20Liam">Email me</a><a class="alt" href="https://www.linkedin.com/in/liam-kelly-706786363" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
+    <div class="row"><span class="mail"><button type="button" class="go" aria-expanded="false" aria-haspopup="dialog">Email me</button><div class="mailcard up" role="dialog" aria-label="Email address" hidden><span class="addr">liamkelly5005@gmail.com</span><button type="button" class="copy">Copy</button><a class="open" href="mailto:liamkelly5005@gmail.com?subject=Hello%20Liam">Open in mail app</a></div></span><a class="alt" href="https://www.linkedin.com/in/liam-kelly-706786363" target="_blank" rel="noopener">Message me on LinkedIn</a></div>
    </div>
   </div>
  </div>
@@ -540,15 +540,15 @@ if(window.gsap){
 }
 }
 
-(()=>{const b=document.getElementById('mailbtn'),c=document.getElementById('mailcard'),cp=document.getElementById('copybtn');if(!b)return;
+document.querySelectorAll('.mail').forEach(w=>{const b=w.querySelector('button'),c=w.querySelector('.mailcard'),cp=w.querySelector('.copy'),ad=w.querySelector('.addr');if(!b||!c)return;
  const set=o=>{c.hidden=!o;b.setAttribute('aria-expanded',o)};
  b.addEventListener('click',e=>{e.stopPropagation();set(c.hidden)});
  document.addEventListener('click',e=>{if(!c.hidden&&!c.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!c.hidden){set(false);b.focus()}});
- cp.addEventListener('click',async()=>{const t=document.getElementById('addr').textContent;
-  try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNode(document.getElementById('addr'));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
+ cp.addEventListener('click',async()=>{const t=ad.textContent;
+  try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNode(ad);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}
   cp.textContent='Copied';cp.classList.add('ok');setTimeout(()=>{cp.textContent='Copy';cp.classList.remove('ok')},1800)});
-})();
+});
 
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)',()=>{const b=document.getElementById('mailbtn');if(!b)return;const mx=gsap.quickTo(b,'x',{duration:.5,ease:'power3.out'}),my=gsap.quickTo(b,'y',{duration:.5,ease:'power3.out'}),R=170,P=.22;
 const mv=e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);if(Math.hypot(dx,dy)<R+r.width/2){mx(Math.max(-14,Math.min(14,dx*P)));my(Math.max(-10,Math.min(10,dy*P)))}else{mx(0);my(0)}};
