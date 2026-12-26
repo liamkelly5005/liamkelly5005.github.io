@@ -70,8 +70,6 @@ const DONE = [
   { t: 'AEO Fundamentals, HubSpot Academy', to: '#education', d: 'A certificate in answer engine optimisation.', a: { search: 3 } },
   { t: 'BSc Marketing, Innovation & Technology', to: '#education', d: 'Dublin City University. First Class Honours in year one.', a: { degree: 2, marketing: 2 } }
 ];
-/* Common asks this page says nothing about. The tool points them out. */
-const GAPS = { 'Excel': /excel/, 'PowerPoint': /powerpoint/, 'SQL': /sql/, 'Python': /python/, 'Power BI': /power ?bi/, 'Tableau': /tableau/, 'Salesforce': /salesforce/, 'Google Analytics': /google analytics|ga4/, 'paid ads': /google ads|meta ads|paid (?:ads|media|social|search)/, 'Canva': /canva/, 'Figma': /figma/, 'Adobe': /adobe|photoshop|indesign/, 'video editing': /video editing|premiere pro/, 'copywriting': /copywriting/, 'a driving licence': /driving licence|driver(?:’|')?s licen[cs]e/, 'French': /french/, 'German': /german/, 'Spanish': /spanish/ };
 
 const ADS = {
   marketing: `Marketing Intern
@@ -144,12 +142,11 @@ const scan = ad => {
   /* same order as the ad, so the two sides read down together */
   fits.sort((x, y) => mark[x.keys[0]].s - mark[y.keys[0]].s);
   const marks = fits.flatMap((f, i) => f.keys.map(k => ({ ...mark[k], i }))).sort((a, b) => a.s - b.s);
-  const gaps = Object.keys(GAPS).filter(g => new RegExp(`(?<!\\w)(?:${GAPS[g].source})(?!\\w)`, 'i').test(ad));
-  return { fits, marks, gaps };
+  return { fits, marks };
 };
 
 const show = (ad, animate = true) => {
-  const { fits, marks, gaps } = scan(ad), n = fits.length;
+  const { fits, marks } = scan(ad), n = fits.length;
   /* ad text goes in as text, never as HTML */
   read.replaceChildren(); let at = 0;
   for (const m of marks) {
@@ -170,10 +167,9 @@ const show = (ad, animate = true) => {
     a.addEventListener('focus', () => light(a.matches(':focus-visible'))); a.addEventListener('blur', () => light(false));
     return li;
   }));
-  $('#fit-gap').textContent = !n ? 'I couldn’t find a match in that. Try pasting more of the ad, or just email me.'
-    : gaps.length ? `You also want ${join(gaps)}. I haven’t covered ${gaps.length > 1 ? 'those' : 'that'} on this page, so ask me.` : '';
+  $('#fit-gap').textContent = n ? '' : 'I couldn’t find a match in that. Try pasting more of the ad, or just email me.';
 
-  const body = n ? `Hi Liam,\n\nYour site matched you to a role I’m hiring for:\n${fits.map(f => `- ${join(f.words)}: ${f.t}`).join('\n')}\n\n${gaps.length ? `What’s your experience with ${join(gaps)}?\n\n` : ''}` : 'Hi Liam,\n\n';
+  const body = n ? `Hi Liam,\n\nYour site matched you to a role I’m hiring for:\n${fits.map(f => `- ${join(f.words)}: ${f.t}`).join('\n')}\n\n` : 'Hi Liam,\n\n';
   $('#fit-mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('A role that might fit you')}&body=${encodeURIComponent(body)}`;
 
   tl?.progress(1).kill(); tl = null;
@@ -185,7 +181,6 @@ const show = (ad, animate = true) => {
       tl.fromTo(read.querySelectorAll(`mark[data-i="${i}"]`), { '--p': '0%' }, { '--p': '100%', duration: .4, stagger: .1 }, t)
         .fromTo(li, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: .45, clearProps: 'all' }, t + .3);
     });
-    tl.fromTo('#fit-gap', { autoAlpha: 0 }, { autoAlpha: 1, duration: .4, clearProps: 'all' }, '>-.1');
   }
 };
 
