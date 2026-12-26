@@ -276,4 +276,23 @@ if (window.gsap) gsap.matchMedia().add('(hover: hover) and (pointer: fine) and (
     hold.removeEventListener('click', toggle); document.removeEventListener('click', jump);
   };
 });
+
+/* ---- pictures: fetched early, then each fades in once it is ready and on screen, so none pop up ---- */
+if (motion() && 'IntersectionObserver' in window) {
+  /* the event photos are always moving, so they fade in together */
+  const group = i => i.closest('.strip') || i;
+  const inside = t => t.matches('img') ? [t] : [...t.querySelectorAll('img')];
+  const pics = $$('main img').filter(i => !i.closest('.hero') || !i.complete);
+  pics.forEach(i => i.classList.add('wait'));
+  const look = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    look.unobserve(e.target);
+    const imgs = inside(e.target);
+    imgs.forEach(i => { i.loading = 'eager'; });
+    Promise.all(imgs.map(i => i.decode().catch(() => {}))).then(() => inside(e.target).forEach(i => i.classList.remove('wait')));
+  }), { rootMargin: '0px 0px -6% 0px' });
+  new Set(pics.map(group)).forEach(t => look.observe(t));
+  const early = () => pics.forEach(i => { i.loading = 'eager'; });
+  if (document.readyState === 'complete') early(); else addEventListener('load', early);
+}
 }
