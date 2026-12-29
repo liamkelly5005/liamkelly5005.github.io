@@ -63,7 +63,7 @@ const DONE = [
   { t: 'OptimizedIn, built in one hackathon', to: '#optimizedin', d: 'My team built a CV and LinkedIn tool, priced it for students and pitched it live.', a: { product: 3, startup: 2, team: 2, pitch: 2, pricing: 3 } },
   { t: 'Second place at Deloitte x ISCG', to: '#coill', d: 'My team of five weighed three routes for Coill and pitched a five-year plan.', a: { consulting: 3, strategy: 3, pitch: 3, team: 3, problem: 2 } },
   { t: 'Sales Assistant, Holland & Barrett', to: '#hb', d: 'I find out what each customer needs and give advice they can act on.', a: { customer: 3, sales: 3, talk: 3, listen: 3 } },
-  { t: 'Team Lead, Rebase at Baseline', to: '#rebase', d: 'I was on the crew at a pre-seed event for founders and investors.', a: { events: 2, startup: 3, lead: 3 } },
+  { t: 'Team Lead, Rebase at Baseline', to: '#rebase', d: 'I led a team of five at a pre-seed event for founders and investors.', a: { events: 2, startup: 3, lead: 3 } },
   { t: 'Brand Ambassador, Frontline Ventures', to: '#frontline', d: 'I welcomed guests at the Investor Summit and helped set up the stages.', a: { events: 3, brand: 3, guests: 3, startup: 2 } },
   { t: 'College Creator Cup, Fearless Media', to: '#creator-cup', d: 'I was there from stage setup to the final five and helped pick the winner.', a: { social: 3 } },
   { t: 'Digital marketing certificates', to: '#education', d: 'HubSpot Academy, plus a Level 5 with Distinction.', a: { digital: 3, marketing: 2 } },
